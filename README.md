@@ -2,18 +2,18 @@
 
 Static pages for the **Investment** Android app
 ([Google Play](https://play.google.com/store/apps/details?id=com.advancedinventorybd.investment)),
-served by GitHub Pages from the `master` branch root: https://towfiq-ul.github.io/investment-app/
+served by GitHub Pages from the `master` branch root: https://towfiq-ul.github.io/investment/
 
 | Page | File | URL |
 | --- | --- | --- |
-| Home, with a live demo of the app | `index.html` | https://towfiq-ul.github.io/investment-app/ |
-| How to use (step-by-step guide with app screenshots in `assets/guide/`) | `how-to-use/index.html` | https://towfiq-ul.github.io/investment-app/how-to-use/ |
-| What's new (features by build, newest first) | `whats-new/index.html` | https://towfiq-ul.github.io/investment-app/whats-new/ |
-| Become a beta user | `invite/beta-user/index.html` | https://towfiq-ul.github.io/investment-app/invite/beta-user/ |
-| Privacy policy | `privacy-policy/index.html` | https://towfiq-ul.github.io/investment-app/privacy-policy/ |
-| Delete your data (Play Data safety "Delete data URL") | `delete-data/index.html` | https://towfiq-ul.github.io/investment-app/delete-data/ |
-| Partner sharing: give the app access to a shared file in Drive | `share/index.html` | https://towfiq-ul.github.io/investment-app/share/ |
-| Partner sharing: open the app from a share link (`/open-sit/` opens the SIT test app) | `open/index.html`, `open-sit/index.html` | https://towfiq-ul.github.io/investment-app/open/ |
+| Home, with a live demo of the app | `index.html` | https://towfiq-ul.github.io/investment/ |
+| How to use (step-by-step guide with app screenshots in `assets/guide/`) | `how-to-use/index.html` | https://towfiq-ul.github.io/investment/how-to-use/ |
+| What's new (features by build, newest first) | `whats-new/index.html` | https://towfiq-ul.github.io/investment/whats-new/ |
+| Become a beta user | `invite/beta-user/index.html` | https://towfiq-ul.github.io/investment/invite/beta-user/ |
+| Privacy policy | `privacy-policy/index.html` | https://towfiq-ul.github.io/investment/privacy-policy/ |
+| Delete your data (Play Data safety "Delete data URL") | `delete-data/index.html` | https://towfiq-ul.github.io/investment/delete-data/ |
+| Partner sharing: give the app access to a shared file in Drive | `share/index.html` | https://towfiq-ul.github.io/investment/share/ |
+| Partner sharing: open the app from a share link (`/open-sit/` opens the SIT test app) | `open/index.html`, `open-sit/index.html` | https://towfiq-ul.github.io/investment/open/ |
 
 Top menu on every page: Self · Partners · (Try it, home page only) · How to use · What's new · Beta program · FAQ · Download.
 
@@ -56,7 +56,7 @@ the Play listing links to it.
 
 Plain HTML, no build step. Push to `master` to deploy. If GitHub Pages registers the push but never starts its
 "pages build and deployment" run, request a new build:
-`gh api -X POST repos/towfiq-ul/investment-app/pages/builds`.
+`gh api -X POST repos/towfiq-ul/investment/pages/builds`.
 
 On each release:
 
