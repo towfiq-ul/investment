@@ -6,7 +6,7 @@
   var root = document.getElementById('demo-app');
   if (!root) return;
 
-  var VERSION = 'v1.0.0(build 21)';
+  var VERSION = 'v1.0.0(build 23)';
   var PLAY = 'https://play.google.com/store/apps/details?id=com.advancedinventorybd.investment';
   var COLORS = ['#2A78D6', '#EB6834', '#1BAF7A', '#EDA100', '#E87BA4'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -250,7 +250,7 @@
   var form, cform, tform;
   function resetUi() {
     stack = ['main']; tab = 'home'; sheetOpen = false; actMode = 'all'; invFilt = 'open'; kind = 'h'; bar = null; showAll = false; dialog = null; accTab = 'hold'; detKind = 'y'; schedEdit = null;
-    filt = { q: '', inv: 0, who: 0, status: '' };
+    filt = { q: '', inv: 0, who: 0, status: '', range: '', from: '', to: '' };
     prefs = { autoBackup: true, reminders: true, summary: true, widget: false, lock: false, rated: false };
     form = { inv: 2, from: NOW - 1, to: NOW - 1, amt: '6,500', cap: false, date: TODAY, dmode: 'today', custom: false, notes: '' };
     cform = { who: 3, inv: 2, amt: '50,000', date: TODAY, dmode: 'today', newWho: '', newInv: 'Shop-DEMO-0001', type: 'biz' };
@@ -440,8 +440,23 @@
   function evRow(attr, inv, sub, amtHtml) {
     return '<button type="button" class="d-rowx" ' + attr + '><span class="d-tag2 soft">' + abbr(inv) + '</span><div class="g"><b>' + esc(nameOf(S.investments, inv)) + '</b><small>' + sub + '</small></div>' + amtHtml + '</button>';
   }
+  // Dates filter (Details.kt RangePreset + custom range): first and last day, both included.
+  var RANGES = [['', 'All time'], ['year', 'This year'], ['12m', 'Last 12 months'], ['fy', 'This fiscal year'], ['lfy', 'Last fiscal year']];
+  function isoD(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function hasCustom() { return filt.range === 'custom' && filt.from && filt.to; }
+  function rangeDates() {
+    var y = today.getFullYear(), fy = today.getMonth() >= 6 ? y : y - 1;
+    if (hasCustom()) return filt.from <= filt.to ? [filt.from, filt.to] : [filt.to, filt.from];
+    if (filt.range === 'year') return [y + '-01-01', y + '-12-31'];
+    if (filt.range === '12m') { var a = new Date(today); a.setMonth(a.getMonth() - 12); a.setDate(a.getDate() + 1); return [isoD(a), TODAY]; }
+    if (filt.range === 'fy') return [fy + '-07-01', (fy + 1) + '-06-30'];
+    if (filt.range === 'lfy') return [(fy - 1) + '-07-01', fy + '-06-30'];
+    return null;
+  }
+  function customName() { var r = rangeDates(); return r[0] === r[1] ? day(r[0]) : day(r[0]) + ' – ' + day(r[1]); }
   function activity() {
-    var P = portfolio();
+    var P = portfolio(), R = rangeDates();
+    var dateOk = function (d) { return !R || (d >= R[0] && d <= R[1]); };
     var invOk = function (inv) {
       if (filt.inv && inv !== filt.inv) return false;
       if (filt.status === 'open' && isClosed(inv)) return false;
@@ -449,25 +464,29 @@
       return true;
     };
     var pays = P.splits.filter(function (s) {
-      if (!s.sp || !invOk(s.r.inv)) return false;
+      if (!s.sp || !invOk(s.r.inv) || !dateOk(s.r.date)) return false;
       if (filt.who && s.sp.shares[filt.who] === undefined) return false;
       var who = Object.keys(s.sp.shares).map(function (k) { return nameOf(S.investors, +k); }).join(' ');
       return matches(nameOf(S.investments, s.r.inv) + ' ' + who + ' ' + s.r.notes);
     });
     var ins = S.contributions.filter(function (c) {
-      return invOk(c.inv) && (!filt.who || c.who === filt.who) && matches(nameOf(S.investments, c.inv) + ' ' + nameOf(S.investors, c.who));
+      return invOk(c.inv) && dateOk(c.date) && (!filt.who || c.who === filt.who) && matches(nameOf(S.investments, c.inv) + ' ' + nameOf(S.investors, c.who));
     }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    var trades = filt.who ? [] : S.trades.filter(function (t) { return invOk(t.inv) && matches(nameOf(S.investments, t.inv) + ' ' + t.stock + ' ' + t.notes + ' ' + KIND[t.kind]); });
+    var trades = filt.who ? [] : S.trades.filter(function (t) { return invOk(t.inv) && dateOk(t.date) && matches(nameOf(S.investments, t.inv) + ' ' + t.stock + ' ' + t.notes + ' ' + KIND[t.kind]); });
     var inSum = ins.reduce(function (a, c) { return a + c.amt; }, 0), paidSum = pays.reduce(function (a, s) { return a + s.sp.profit; }, 0);
-    var filtering = filt.q || filt.inv || filt.who || filt.status;
+    var filtering = filt.q || filt.inv || filt.who || filt.status || R;
 
     var html = seg('data-amode', [['all', 'Everything'], ['pay', 'Payouts'], ['in', 'Money in']], actMode) +
       '<div class="d-form" style="gap:6px"><input type="search" data-q placeholder="Search investment, partner or notes" value="' + esc(filt.q) + '" aria-label="Search">' +
-      '<div class="d-filters"><select data-filt="inv" aria-label="Investment"><option value="0">Investment ▾</option>' + opts(S.investments, filt.inv) + '</select>' +
+      '<div class="d-filters"><select data-filt="range" aria-label="Dates"' + (R ? ' class="on"' : '') + '>' +
+        RANGES.map(function (o) { return '<option value="' + o[0] + '"' + (filt.range === o[0] ? ' selected' : '') + '>' + (o[0] ? o[1] : 'Dates ▾') + '</option>'; }).join('') +
+        '<option value="custom"' + (filt.range === 'custom' ? ' selected' : '') + '>' + (hasCustom() ? esc(customName()) : 'Custom range…') + '</option></select>' +
+      '<select data-filt="inv" aria-label="Investment"><option value="0">Investment ▾</option>' + opts(S.investments, filt.inv) + '</select>' +
       '<select data-filt="who" aria-label="Partner"><option value="0">Partner ▾</option>' + opts(S.investors, filt.who) + '</select>' +
       '<select data-filt="status" aria-label="Open or closed"><option value="">Open / closed ▾</option><option value="open"' + (filt.status === 'open' ? ' selected' : '') + '>Open</option><option value="closed"' + (filt.status === 'closed' ? ' selected' : '') + '>Closed</option></select></div>' +
+      (filt.range === 'custom' ? '<div class="d-range"><b>Choose dates</b><label>From<input type="date" data-filt="from" max="' + TODAY + '" value="' + filt.from + '"></label><label>To<input type="date" data-filt="to" max="' + TODAY + '" value="' + filt.to + '"></label></div>' : '') +
       (filtering ? '<p class="d-note">Filtered <button type="button" class="d-link" data-act="clear" style="padding:0 0 0 6px">Clear</button></p>' : '') + '</div>';
-    html += '<div class="d-stat2"><div><small>Money in</small><b>' + money(inSum, false) + '</b></div><div><small>Profit paid</small><b class="up">' + sign(Math.round(paidSum)) + '</b></div></div>';
+    html += '<div class="d-stat2"><div><small>Money in</small><b>' + money(inSum, false) + '</b></div><div><small>Profit</small><b class="up">' + sign(Math.round(paidSum)) + '</b></div></div>';
     var none = '<p class="d-muted">Nothing matches the search and filters.</p>';
 
     if (actMode === 'pay') {
@@ -750,6 +769,8 @@
   function tradeScreen(inv) { if (tform.acc !== inv) resetTrade(inv); return '<div class="d-card"><h4>' + esc(nameOf(S.investments, inv)) + '</h4>' + tradeFields() + '</div>'; }
 
   // ---------- Settings and About ----------
+  // "v1.0.0(build 23)" -> "Version 1.0.0 · build 23", as the app shows it
+  function verBuild() { var m = /v?([\d.]+)\(build (\d+)\)/.exec(VERSION); return m ? 'Version ' + m[1] + ' · build ' + m[2] : 'Version ' + VERSION; }
   function settings() {
     return '<div class="d-card"><div class="d-prow" style="align-items:center"><div style="display:flex;gap:10px;align-items:center"><span class="d-av" style="background:var(--navy);color:#fff;width:40px;height:40px;font-size:16px">A</span>' +
       '<div><b>Arif Rahman</b><div class="d-note" style="margin:0">arif@example.com</div></div></div><button type="button" class="d-link" data-act="signout" style="padding:0">Sign out</button></div></div>' +
@@ -758,22 +779,34 @@
       '<div class="d-card flush" style="border:0;margin-top:6px">' + switchRow('Back up after every change', '', 'autoBackup') + '</div><button type="button" class="d-outline" data-act="backup">Back up now</button></div>' +
       '<div class="d-card flush">' + arow('Restore from Google Drive', 'Replaces the data on this phone with the backup', 'restore') + '</div>' +
       '<p class="d-note" style="padding:0 4px">Drive keeps earlier versions of the backup file, so a restore can be undone from Drive.</p>' +
-      '<div class="d-label">Reports</div><div class="d-card flush">' + arow('Share statement', 'PDF of a partner\'s capital and payouts, to send on WhatsApp or email', 'statement') + '</div>' +
-      '<div class="d-label">Reminders</div><div class="d-card flush">' + switchRow('Return reminders', 'Notify when a scheduled return is due or overdue. Set a schedule on an investment\'s page.', 'reminders') +
+      '<div class="d-label">Reports</div><div class="d-card flush">' + arow('Share statement', 'PDF of a partner\'s capital and payouts, to send on WhatsApp or email', 'statement') +
       switchRow('Monthly summary', 'On the 1st of each month, a summary of the month before: profit received, returns and new money in.', 'summary') + '</div>' +
+      '<div class="d-label">Reminders</div><div class="d-card flush">' + switchRow('Return reminders', 'Notify when a scheduled return is due or overdue. Set a schedule on an investment\'s page.', 'reminders') + '</div>' +
+      '<div class="d-label">Sharing</div><div class="d-card flush">' + arow('Partner sharing', 'Share investments read-only with partners\' Gmail', 'sharing') + '</div>' +
       '<div class="d-label">Appearance</div><div class="d-card"><b>Theme</b><div class="d-seg">' + [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(function (t) {
         return '<button type="button" data-theme="' + t[0] + '" aria-pressed="' + (theme === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
       '<b>Language</b><div class="d-seg"><button type="button" data-act="lang" aria-pressed="false">System</button><button type="button" aria-pressed="true">English</button><button type="button" data-act="lang" aria-pressed="false">বাংলা</button></div></div>' +
-      '<div class="d-label">Widget</div><div class="d-card flush">' + switchRow('Show amounts when locked', 'With the fingerprint lock on, the home-screen widget hides amounts unless this is on', 'widget') + '</div>' +
-      '<div class="d-label">Security</div><div class="d-card flush">' + switchRow('Fingerprint lock', 'Ask for fingerprint or phone PIN when opening the app, and after 1 minute away', 'lock') + '</div>' +
-      '<div class="d-label">About</div><div class="d-card flush">' + arow('About Investment', 'Version ' + VERSION, 'about') + '</div>';
+      '<div class="d-label">Security</div><div class="d-card flush">' + switchRow('Fingerprint lock', 'Ask for fingerprint or phone PIN when opening the app, and after 1 minute away', 'lock') +
+      switchRow('Show amounts when locked', 'With the fingerprint lock on, the home-screen widget hides amounts unless this is on', 'widget') + '</div>' +
+      '<div class="d-label">About</div><div class="d-card flush">' + arow('Privacy policy', 'What the app stores and where your data goes', 'privacy') +
+      arow('Delete your data', 'How to remove your data from the phone, Google Drive and partners', 'deletedata') +
+      arow('Share app', 'Send the Google Play link to a partner', 'share') + arow('About Investment', verBuild(), 'about') + '</div>';
   }
+  // About (AboutScreen.kt, build 23: no Developer section; Delete your data link)
   function about() {
-    return '<div class="d-hero">' + logo(true) + '<b>Investment</b><span class="d-note" style="margin:0">Version ' + VERSION + '</span></div>' +
-      '<div class="d-card" style="font-size:13px;line-height:1.5">Investment helps a group of partners keep track of the money they put into shared investments, like buses or a share account, and split every return fairly by each partner\'s capital. Your data stays on your phone, with a backup in your own Google Drive.</div>' +
-      '<div class="d-label">Developer</div><div class="d-card"><b>Towfiqul Islam</b><p class="d-muted" style="margin:2px 0 0">Owner, Morph Technologies</p><p class="d-muted" style="margin:8px 0 0">Investment is a concern of M-Tech.</p></div>' +
-      '<div class="d-card flush">' + arow('Contact us', 'towfiq106@gmail.com', 'contact') + arow('Share app', 'Send the Google Play link to a partner', 'share') +
-      arow('Privacy policy', 'What the app stores and where your data goes', 'privacy') + (prefs.rated ? '' : arow('Rate this app', 'Share your experience on Google Play', 'rate')) + '</div>' +
+    var what = ['Records money in and returns, and splits each return by capital', 'Reminds you when a return is due',
+      'Tracks share (BO) accounts: holdings, dividends and sale profit', 'Shares a read-only view with partners through Google Drive',
+      'Makes statements and a monthly summary to send'];
+    var info = [['Version', VERSION.replace(/^v|\(.*$/g, '')], ['Build', (/build (\d+)/.exec(VERSION) || [0, '–'])[1]], ['Last updated', day(TODAY)],
+      ['Your data', 'On this phone, backed up to your Google Drive'], ['Languages', 'English, বাংলা']];
+    return '<div class="d-hero">' + logo(true) + '<b>Investment</b><span class="d-note" style="margin:0">' + verBuild() + '</span></div>' +
+      '<p class="d-about">Investment helps a group of partners keep track of the money they put into shared investments, like buses or a share account, and split every return fairly by each partner\'s capital.</p>' +
+      '<div class="d-label">What it does</div><div class="d-card"><ul class="d-what">' + what.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="d-label">App info</div><div class="d-card flush">' + info.map(function (r) { return '<div class="d-info"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div>' +
+      '<div class="d-card flush">' + arow('Contact us', 'Questions, ideas or a problem · towfiq106@gmail.com', 'contact') + arow('Share app', 'Send the Google Play link to a partner', 'share') +
+      (prefs.rated ? '' : arow('Rate this app', 'Share your experience on Google Play', 'rate')) +
+      arow('Privacy policy', 'What the app stores and where your data goes', 'privacy') +
+      arow('Delete your data', 'How to remove your data from the phone, Google Drive and partners', 'deletedata') + '</div>' +
       '<div class="d-copy">© 2026 M-Tech</div>';
   }
 
@@ -814,7 +847,27 @@
     return '<nav class="d-nav" aria-label="Main">' + [['home', 'Home'], ['invs', 'Investments'], null, ['act', 'Activity'], ['ppl', 'Partners']].map(function (t) {
       if (!t) return '<button type="button" class="d-plus" data-act="plus" aria-label="Add money in or a return">' + ic('plus', 27, 2.6) + '</button>';
       return '<button type="button" class="d-navb" data-tab="' + t[0] + '" aria-label="' + t[1] + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[0], 19) + '</button>';
-    }).join('') + '</nav>';
+    }).join('') + '<i class="d-ind" aria-hidden="true"><b></b></i></nav>';
+  }
+  // Like the app's MainBottomBar: one short accent bar glides from the old tab to the new one (stretching a little
+  // while it moves) and the icon colours fade; it appears in place on first show, and doesn't move under reduce motion.
+  var navTab = null;
+  function placeInd() {
+    var nav = root.querySelector('.d-nav'); if (!nav) return;
+    var ind = nav.querySelector('.d-ind'), cur = nav.querySelector('.d-navb[aria-current]');
+    if (!ind || !cur) return;
+    var x = function (b) { return b.offsetLeft + b.offsetWidth / 2 - 7; };
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var was = navTab && navTab !== tab ? nav.querySelector('.d-navb[data-tab="' + navTab + '"]') : null;
+    navTab = tab;
+    if (!was || calm) { ind.style.transform = 'translateX(' + x(cur) + 'px)'; return; }
+    // Start from the old state, then let the CSS transitions run to the new one
+    nav.classList.add('d-still'); was.classList.add('d-was'); cur.classList.add('d-pre');
+    ind.style.transform = 'translateX(' + x(was) + 'px)';
+    void nav.offsetWidth;
+    nav.classList.remove('d-still'); was.classList.remove('d-was'); cur.classList.remove('d-pre');
+    ind.style.transform = 'translateX(' + x(cur) + 'px)';
+    ind.classList.remove('glide'); void ind.offsetWidth; ind.classList.add('glide');
   }
   function applyTheme() {
     var dark = theme === 'dark' || (theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -829,6 +882,7 @@
       (splashOn ? '<div class="d-splash" data-act="skip-splash">' + logo(true) + '<p>Track every investment and profit.<br>Split every return fairly between partners</p></div>' : '') +
       '<div class="d-toast' + (toastText ? ' on' : '') + '" role="status" aria-live="polite">' + esc(toastText) + '</div>';
     root.querySelector('.d-body').scrollTop = keep;
+    if (main) placeInd();
     applyTheme();
   }
   function splash() {
@@ -928,7 +982,7 @@
     else if (act === 'settings') go('settings');
     else if (act === 'about') go('about');
     else if (act === 'more') { showAll = !showAll; render(); }
-    else if (act === 'clear') { filt = { q: '', inv: 0, who: 0, status: '' }; render(); }
+    else if (act === 'clear') { filt = { q: '', inv: 0, who: 0, status: '', range: '', from: '', to: '' }; render(); }
     else if (act === 'skip-splash') { splashOn = false; render(true); }
     else if (act === 'dlg-cancel') { dialog = null; render(); }
     else if (act === 'dlg-ok') { var fn = dialog.onOk; dialog = null; fn(); render(); }
@@ -937,7 +991,7 @@
     else if (act === 'restore') toast('In the app this restores your latest Drive backup.');
     else if (act === 'statement') toast('In the app this makes a PDF statement to share on WhatsApp or email.');
     else if (act === 'lang') toast('The app also speaks বাংলা. This demo is in English only.');
-    else if (act === 'contact') { window.location.href = 'mailto:towfiq106@gmail.com?subject=' + encodeURIComponent('Investment ' + VERSION); }
+    else if (act === 'contact') { window.location.href = 'mailto:towfiq106@gmail.com?subject=' + encodeURIComponent('Investment ' + VERSION.replace(/^v|\(.*$/g, '') + ' (build ' + ((/build (\d+)/.exec(VERSION) || [0, ''])[1]) + ')'); }
     else if (act === 'share') {
       var text = 'Track shared investments and split returns with Investment: ' + PLAY;
       if (navigator.share) navigator.share({ text: text }).catch(function () {});
@@ -945,6 +999,8 @@
       else toast(PLAY);
     }
     else if (act === 'privacy') window.open('privacy-policy/', '_blank', 'noopener');
+    else if (act === 'deletedata') window.open('delete-data/', '_blank', 'noopener');
+    else if (act === 'sharing') toast('In the app you pick investments and a partner\'s Gmail; they get a read-only copy.');
     else if (act === 'rate') { prefs.rated = true; window.open(PLAY, '_blank', 'noopener'); render(); }
     else if (act === 'add-activity') { resetTrade(+ds.inv); go('trade:' + ds.inv); }
     else if (act === 'ret-for') { form.inv = +ds.inv; form.cap = false; go('add-ret'); }
@@ -1015,7 +1071,11 @@
       filt.q = el.value; var pos = el.selectionStart; render();
       var q = root.querySelector('[data-q]'); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} }
     }
-    if (d.filt) { filt[d.filt] = d.filt === 'status' ? el.value : +el.value; render(); }
+    if (d.filt) {
+      filt[d.filt] = d.filt === 'inv' || d.filt === 'who' ? +el.value : el.value;
+      if (d.filt === 'range' && el.value !== 'custom') { filt.from = ''; filt.to = ''; }
+      render();
+    }
   });
   if (window.matchMedia) {
     var mq = matchMedia('(prefers-color-scheme: dark)');

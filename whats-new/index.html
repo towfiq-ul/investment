@@ -3,45 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F6F2">
 <title>What's new in Investment</title>
 <meta name="description" content="Every version and build of the Investment app, newest first, with what each one added.">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 <style>
   /* Build picker: sticks under the top bar while the page scrolls */
-  .jump { list-style:none; display:flex; gap:8px; padding:10px 0; margin:0 0 30px; position:sticky; top:68px; z-index:40;
-          overflow-x:auto; scrollbar-width:none; background:rgba(247,246,242,.9); border-bottom:1px solid transparent;
+  .jump { list-style:none; display:flex; gap:6px; padding:12px 0; margin:0 0 36px; position:sticky; top:72px; z-index:40;
+          overflow-x:auto; scrollbar-width:none; background:rgba(247,246,242,.92); border-bottom:1px solid transparent;
           -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); transition:border-color .2s, box-shadow .2s; }
   .jump::-webkit-scrollbar { display:none; }
   .jump.stuck { border-bottom-color:var(--line); box-shadow:0 10px 18px -16px rgba(16,24,40,.35); }
   .jump li { flex:none; }
-  .jump a { display:inline-flex; align-items:center; min-height:44px; min-width:44px; justify-content:center; padding:8px 14px;
-            border-radius:12px; background:#fff; border:1px solid var(--line); color:var(--ink); text-decoration:none; font:600 .95rem var(--f-head); white-space:nowrap; }
-  .jump a:hover { border-color:var(--gold-text); color:var(--gold-text); }
+  .jump a { display:inline-flex; align-items:center; min-height:44px; min-width:44px; justify-content:center; padding:8px 16px;
+            border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--body); text-decoration:none; font:500 .9rem var(--f-mono); white-space:nowrap;
+            transition:border-color .2s, color .2s, background-color .2s; }
+  .jump a:hover { border-color:var(--ink); color:var(--ink); }
   .jump a[aria-current="true"] { background:var(--navy); border-color:var(--navy); color:#fff; }
-  .timeline { list-style:none; margin:0; padding:0 0 96px 28px; position:relative; display:grid; gap:22px; }
-  .timeline::before { content:""; position:absolute; left:7px; top:10px; bottom:96px; width:2px; background:linear-gradient(var(--gold),rgba(242,181,68,.1)); }
-  .rel { position:relative; padding:26px 28px; background:var(--glass); border:1px solid var(--line); border-radius:var(--radius); scroll-margin-top:150px; }
-  .rel::before { content:""; position:absolute; left:-27px; top:32px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:3px solid var(--gold); }
-  .rel.latest { border-color:rgba(242,181,68,.5); background:linear-gradient(140deg,rgba(242,181,68,.12),rgba(255,255,255,.75)); }
-  .rel.latest::before { background:var(--gold); box-shadow:0 0 0 6px rgba(242,181,68,.2); }
-  .rel .head { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
-  .rel h2 { font-size:1.3rem; } .rel h2 .b { color:var(--gold-text); }
-  .rel .date { color:var(--muted); font-weight:600; }
-  .rel .tag { font:700 .72rem/1 var(--f-head); letter-spacing:.06em; text-transform:uppercase; padding:6px 10px; border-radius:999px; }
-  .rel .tag.now { background:var(--green); color:#FFFFFF; }
-  .rel .tag.store { background:rgba(242,181,68,.16); color:var(--gold-text); border:1px solid rgba(242,181,68,.4); }
-  .rel .theme { margin-top:10px; font:600 1.05rem var(--f-head); color:var(--ink); }
-  .rel ul { margin:14px 0 0; padding-left:20px; display:grid; gap:8px; color:#3A4556; }
+  /* Timeline: a statement of builds, newest first */
+  .timeline { list-style:none; margin:0; padding:0 0 112px 36px; position:relative; display:grid; gap:24px; }
+  .timeline::before { content:""; position:absolute; left:8px; top:14px; bottom:112px; width:1px; background:repeating-linear-gradient(180deg,var(--line-2) 0 6px,transparent 6px 12px); }
+  .rel { position:relative; padding:30px 32px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-sm); scroll-margin-top:160px; }
+  .rel::before { content:""; position:absolute; left:-34px; top:36px; width:13px; height:13px; border-radius:50%; background:var(--paper); border:1px solid var(--line-2); }
+  .rel.latest { box-shadow:var(--shadow); overflow:hidden; }
+  .rel.latest::after { content:""; position:absolute; inset:0 0 auto; height:3px; background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 20px); }
+  .rel.latest::before { background:var(--gold); border-color:var(--gold-2); box-shadow:0 0 0 6px rgba(242,181,68,.2); }
+  .rel .head { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0; }
+  .rel h2 { font-size:1.55rem; } .rel h2 .b { color:var(--gold-text); font-style:italic; }
+  .rel .date { color:var(--muted); font:500 .84rem var(--f-mono); }
+  .rel .tag { font:500 .68rem/1 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; border-radius:999px; }
+  .rel .tag.now { background:var(--green-soft); color:var(--green); }
+  .rel .tag.store { background:var(--gold-soft); color:var(--gold-text); }
+  .rel .theme { margin-top:12px; font:500 1.12rem var(--f-display); font-style:italic; color:var(--ink); }
+  .rel ul { margin:16px 0 0; padding:0; list-style:none; display:grid; color:var(--body); }
+  .rel ul li { position:relative; padding:10px 0 10px 22px; border-top:1px solid var(--line); }
+  .rel ul li::before { content:""; position:absolute; left:2px; top:20px; width:8px; height:1px; background:var(--gold-2); }
   .rel ul b { color:var(--ink); }
   .rel .gap { margin-top:14px; color:var(--muted); font-size:.92rem; font-style:italic; }
-  .page-head code { font:.9em ui-monospace,Menlo,monospace; background:var(--glass-2); padding:2px 6px; border-radius:6px; color:var(--ink); }
-  @media (max-width:600px) { .rel { padding:22px 20px; } }
+  .page-head code { font:.88em var(--f-mono); background:var(--paper-2); border:1px solid var(--line); padding:2px 6px; border-radius:6px; color:var(--ink); }
+  @media (max-width:600px) { .rel { padding:24px 20px; } .timeline { padding-left:26px; } .rel::before { left:-24px; } .timeline::before { left:4px; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -55,10 +60,11 @@
 </svg>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">Investment</a>
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="38" height="38">Investment</a>
     <nav id="nav" aria-label="Main">
       <a href="../#personal">Self</a>
       <a href="../#partners">Partners</a>
+      <a href="../#split">Split</a>
       <a href="../how-to-use/">How to use</a>
       <a href="../whats-new/" aria-current="page">What's new</a>
       <a href="../invite/beta-user/">Beta program</a>
@@ -66,8 +72,8 @@
       <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.advancedinventorybd.investment">Download</a>
     </nav>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-      <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="ico x" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+      <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="ico x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
 </header>
@@ -212,33 +218,25 @@
 </main>
 <footer>
   <div class="wrap">
-    <span>Investment · Android app</span>
-    <nav aria-label="Footer"><a href="../">Home</a><a href="../how-to-use/">How to use</a><a href="../whats-new/">What's new</a><a href="../invite/beta-user/">Beta program</a><a href="../privacy-policy/">Privacy policy</a><a href="../delete-data/">Delete your data</a></nav>
-    <small>Google Play and the Google Play logo are trademarks of Google LLC.</small>
+    <div class="foot">
+      <div>
+        <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="38" height="38">Investment</a>
+        <p>Track every investment and profit. Split every return fairly between partners, to the last paisa.</p>
+      </div>
+      <div>
+        <h4>The app</h4>
+        <ul><li><a href="../">Home</a></li><li><a href="../how-to-use/">How to use</a></li><li><a href="../whats-new/">What's new</a></li><li><a href="../invite/beta-user/">Beta program</a></li><li><a href="https://play.google.com/store/apps/details?id=com.advancedinventorybd.investment">Google Play</a></li></ul>
+      </div>
+      <div>
+        <h4>Help &amp; legal</h4>
+        <ul><li><a href="../#faq">FAQ</a></li><li><a href="../privacy-policy/">Privacy policy</a></li><li><a class="danger" href="../delete-data/">Delete your data</a></li><li><a href="mailto:towfiq106@gmail.com">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base"><span>Investment · Android app</span><span>Google Play and the Google Play logo are trademarks of Google LLC.</span></div>
   </div>
 </footer>
-<script>
-(function () {
-  var bar = document.querySelector('.topbar'), btn = bar.querySelector('.menu');
-  function setOpen(o) { bar.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
-  btn.addEventListener('click', function () { setOpen(!bar.classList.contains('open')); });
-  bar.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { setOpen(false); btn.focus(); } });
-  var els = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { io.observe(el); });
-  } else { els.forEach(function (el) { el.classList.add('in'); }); }
-  // Table of contents: highlight the section in view
-  var toc = [].slice.call(document.querySelectorAll('.toc a'));
-  if (toc.length) {
-    var hs = toc.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    var spy = function () { var y = scrollY + 140, c = 0; hs.forEach(function (h, i) { if (h && h.offsetTop <= y) c = i; });
-      toc.forEach(function (a, i) { if (i === c) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
-    addEventListener('scroll', spy, { passive: true }); spy();
-  }
-})();
-</script>
+<script src="../assets/site.js?v=3" defer></script>
+
 <script>
 // Build picker: mark the build in view, and show a rule under the picker once it sticks.
 (function () {

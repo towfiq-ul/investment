@@ -3,32 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F6F2">
 <title>Privacy Policy – Investment app</title>
 <meta name="description" content="Privacy policy for the Investment Android app.">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 
 <style>
-  .glance { list-style:none; padding:0; margin:32px 0 0; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-  .glance li { padding:20px; display:flex; flex-direction:column; gap:4px; }
-  .glance .ico { color:var(--gold-text); width:26px; height:26px; margin-bottom:8px; }
-  .glance b { font:600 1.02rem var(--f-head); }
-  .glance span { color:var(--muted); font-size:.95rem; }
-  @media (max-width:900px) { .glance { grid-template-columns:1fr 1fr; } }
-  @media (max-width:480px) { .glance { grid-template-columns:1fr; } }
-  .pactions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
-  .toc summary { list-style:none; cursor:pointer; font:600 .75rem var(--f-head); letter-spacing:.12em; text-transform:uppercase;
-                 color:var(--gold-text); display:flex; justify-content:space-between; align-items:center; min-height:28px; }
+  .glance { list-style:none; padding:0; margin:40px 0 0; display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--line); }
+  .glance li { padding:26px 24px 26px 0; display:flex; flex-direction:column; gap:4px; background:none; border:0; border-radius:0; box-shadow:none; }
+  .glance li + li { border-left:1px solid var(--line); padding-left:24px; }
+  .glance .ico { color:var(--gold-text); width:26px; height:26px; margin-bottom:10px; }
+  .glance b { font:500 1.12rem var(--f-display); }
+  .glance span { color:var(--muted); font-size:.94rem; }
+  @media (max-width:900px) { .glance { grid-template-columns:1fr 1fr; } .glance li:nth-child(3) { border-left:0; padding-left:0; } .glance li:nth-child(n+3) { border-top:1px solid var(--line); } }
+  @media (max-width:480px) { .glance { grid-template-columns:1fr; } .glance li + li { border-left:0; padding-left:0; border-top:1px solid var(--line); } }
+  .pactions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .toc summary { list-style:none; cursor:pointer; font:500 .72rem var(--f-mono); letter-spacing:.14em; text-transform:uppercase;
+                 color:var(--muted); display:flex; justify-content:space-between; align-items:center; min-height:28px; }
   .toc summary::-webkit-details-marker { display:none; }
   .toc summary::after { content:"+"; font-size:1.2rem; letter-spacing:0; }
   .toc details[open] summary::after { content:"–"; }
   .toc details[open] summary { margin-bottom:10px; }
   @media (min-width:901px) { .toc summary { pointer-events:none; } .toc summary::after { display:none; } }
+  @media (max-width:900px) { .toc { border-left:0; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--card); padding:14px 18px; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -42,10 +44,11 @@
 </svg>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34">Investment</a>
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="38" height="38">Investment</a>
     <nav id="nav" aria-label="Main">
       <a href="../#personal">Self</a>
       <a href="../#partners">Partners</a>
+      <a href="../#split">Split</a>
       <a href="../how-to-use/">How to use</a>
       <a href="../whats-new/">What's new</a>
       <a href="../invite/beta-user/">Beta program</a>
@@ -53,8 +56,8 @@
       <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.advancedinventorybd.investment">Download</a>
     </nav>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-      <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="ico x" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+      <svg class="ico l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      <svg class="ico x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
 </header>
@@ -75,7 +78,7 @@
         <b>No servers, no tracking</b><span>No ads, no analytics. We never receive your data.</span></li>
     </ul>
     <div class="pactions">
-      <a class="btn btn-ghost" href="../delete-data/">Delete your data</a>
+      <a class="btn btn-ghost danger" href="../delete-data/">Delete your data</a>
       <a class="btn btn-ghost" href="mailto:towfiq106@gmail.com?subject=Investment%20privacy">Ask a question</a>
     </div>
   </div>
@@ -231,23 +234,26 @@ will also be mentioned in the app's release notes.</p>
 </main>
 <footer>
   <div class="wrap">
-    <span>Investment · Android app</span>
-    <nav aria-label="Footer"><a href="../">Home</a><a href="../how-to-use/">How to use</a><a href="../whats-new/">What's new</a><a href="../invite/beta-user/">Beta program</a><a href="../privacy-policy/">Privacy policy</a><a href="../delete-data/">Delete your data</a></nav>
-    <small>Google Play and the Google Play logo are trademarks of Google LLC.</small>
+    <div class="foot">
+      <div>
+        <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="38" height="38">Investment</a>
+        <p>Track every investment and profit. Split every return fairly between partners, to the last paisa.</p>
+      </div>
+      <div>
+        <h4>The app</h4>
+        <ul><li><a href="../">Home</a></li><li><a href="../how-to-use/">How to use</a></li><li><a href="../whats-new/">What's new</a></li><li><a href="../invite/beta-user/">Beta program</a></li><li><a href="https://play.google.com/store/apps/details?id=com.advancedinventorybd.investment">Google Play</a></li></ul>
+      </div>
+      <div>
+        <h4>Help &amp; legal</h4>
+        <ul><li><a href="../#faq">FAQ</a></li><li><a href="../privacy-policy/">Privacy policy</a></li><li><a class="danger" href="../delete-data/">Delete your data</a></li><li><a href="mailto:towfiq106@gmail.com">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base"><span>Investment · Android app</span><span>Google Play and the Google Play logo are trademarks of Google LLC.</span></div>
   </div>
 </footer>
+<script src="../assets/site.js?v=3" defer></script>
 <script>
 (function () {
-  var bar = document.querySelector('.topbar'), btn = bar.querySelector('.menu');
-  function setOpen(o) { bar.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
-  btn.addEventListener('click', function () { setOpen(!bar.classList.contains('open')); });
-  bar.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { setOpen(false); btn.focus(); } });
-  var els = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { io.observe(el); });
-  } else { els.forEach(function (el) { el.classList.add('in'); }); }
   // On this page: open on wide screens, collapsed on phones (closes after picking a section)
   var tocd = document.getElementById('tocd');
   if (tocd) {
@@ -255,14 +261,6 @@ will also be mentioned in the app's release notes.</p>
     var syncToc = function () { tocd.open = wide.matches; }; syncToc();
     if (wide.addEventListener) wide.addEventListener('change', syncToc);
     tocd.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { if (!wide.matches) tocd.open = false; }); });
-  }
-  // Table of contents: highlight the section in view
-  var toc = [].slice.call(document.querySelectorAll('.toc a'));
-  if (toc.length) {
-    var hs = toc.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    var spy = function () { var y = scrollY + 140, c = 0; hs.forEach(function (h, i) { if (h && h.offsetTop <= y) c = i; });
-      toc.forEach(function (a, i) { if (i === c) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
-    addEventListener('scroll', spy, { passive: true }); spy();
   }
 })();
 </script>

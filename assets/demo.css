@@ -246,7 +246,20 @@ button.d-pay { width:100%; background:none; border-left:0; border-right:0; borde
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.85); -webkit-backdrop-filter:blur(15px) saturate(1.3); backdrop-filter:blur(15px) saturate(1.3); }
 .d-app.dark .d-nav { background:linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,0)), color-mix(in srgb, var(--card) 18%, transparent); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); }
 .d-navb { flex:1; height:36px; border:0; background:none; border-radius:14px; display:flex; align-items:center; justify-content:center; color:color-mix(in srgb, var(--inkm) 55%, transparent); cursor:pointer; padding:0; }
+.d-navb { transition:color .22s ease; -webkit-tap-highlight-color:transparent; }
 .d-navb[aria-current="page"] { color:var(--ink); }
+.d-navb svg { transform:translateY(-2px); transition:transform .25s cubic-bezier(.3,1.5,.5,1); }
+.d-navb:active svg { transform:translateY(-2px) scale(.86); }
+.d-navb:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+/* gliding accent bar under the selected tab (placeInd() in demo.js) */
+.d-ind { position:absolute; left:0; top:31px; width:14px; height:2.5px; pointer-events:none; transition:transform .42s cubic-bezier(.3,1.18,.5,1); }
+.d-ind b { display:block; width:100%; height:100%; border-radius:2px; background:var(--accent); }
+.d-ind.glide b { animation:d-stretch .42s ease-out; }
+@keyframes d-stretch { 35% { transform:scaleX(1.85); } 100% { transform:scaleX(1); } }
+.d-still .d-ind, .d-still .d-navb { transition:none; }
+.d-navb.d-was { color:var(--ink); }
+.d-navb.d-pre { color:color-mix(in srgb, var(--inkm) 55%, transparent); }
+@media (prefers-reduced-motion: reduce) { .d-ind, .d-navb, .d-navb svg { transition:none; } .d-ind.glide b { animation:none; } }
 .d-plus { width:52px; height:52px; flex:none; border:0; border-radius:8px; background:var(--accent); color:var(--onaccent); display:flex; align-items:center; justify-content:center; transform:translateY(-20px); box-shadow:0 4px 10px rgba(16,24,40,.22); cursor:pointer; padding:0; }
 .d-app .d-toast { bottom:70px; }
 
@@ -262,3 +275,23 @@ button.d-pay { width:100%; background:none; border-left:0; border-right:0; borde
   .d-sheet { animation:d-up .22s ease-out; }
   @keyframes d-up { from { transform:translateY(40px); opacity:.5 } to { transform:none; opacity:1 } }
 }
+
+/* Hide the demo phone's scrollbars; it still scrolls by wheel, touch and keys */
+#demo-app, #demo-app * { scrollbar-width:none; -ms-overflow-style:none; }
+#demo-app::-webkit-scrollbar, #demo-app ::-webkit-scrollbar { display:none; width:0; height:0; }
+
+/* Activity filters (build 23): Dates · Investment · Partner · Open / closed, two per row; a custom range picks two days */
+.d-app .d-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.d-app .d-filters select.on { border-color:var(--accent) !important; background:var(--tint); color:var(--accent); font-weight:600; }
+.d-range { display:grid; grid-template-columns:1fr 1fr; gap:6px 8px; margin-top:6px; padding:10px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+.d-range b { grid-column:1 / -1; font-size:12px; }
+.d-range label { display:grid; gap:3px; font-size:11px; color:var(--inkm); }
+.d-app .d-range input { height:34px; margin:0; padding:0 8px; font-size:12px; border-radius:10px; }
+
+/* About (build 23): description, "What it does", App info */
+.d-about { margin:0; font-size:14px; line-height:1.55; color:var(--ink); padding:0 2px; }
+.d-what { list-style:none; margin:0; padding:0; display:grid; gap:9px; font-size:13px; line-height:1.45; }
+.d-what li { display:flex; gap:9px; } .d-what li::before { content:""; flex:none; width:6px; height:6px; margin-top:6px; border-radius:50%; background:var(--accent); }
+.d-info { display:flex; justify-content:space-between; gap:12px; padding:11px 14px; font-size:13px; }
+.d-info + .d-info { border-top:1px solid var(--line); }
+.d-info span { color:var(--inkm); } .d-info b { font-weight:600; text-align:right; }
