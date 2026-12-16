@@ -97,7 +97,9 @@
   .menu .x { display:none; } .topbar.open .menu .x { display:block; } .topbar.open .menu .l { display:none; }
   @media (max-width:1040px) {
     .menu { display:inline-flex; }
-    .topbar nav { display:none; position:fixed; top:72px; left:0; right:0; bottom:0; flex-direction:column; align-items:stretch; gap:0;
+    /* The bar's backdrop-filter makes it the containing block for this fixed panel, so bottom:0 would end it at the bar's
+       own bottom edge: size it to the viewport explicitly instead. */
+    .topbar nav { display:none; position:fixed; top:72px; left:0; right:0; height:calc(100vh - 72px); height:calc(100dvh - 72px); flex-direction:column; align-items:stretch; gap:0;
                   padding:12px 24px 32px; background:var(--paper); overflow-y:auto; }
     .topbar.open nav { display:flex; }
     .topbar.open { background:var(--paper); border-bottom-color:var(--line); }
@@ -181,7 +183,8 @@
   .prose ul, .prose ol { padding-left:22px; margin:16px 0; display:grid; gap:10px; }
   .prose li::marker { color:var(--gold-text); }
   .prose strong, .prose b { color:var(--ink); }
-  .prose a { color:var(--navy); }
+  .prose a { color:var(--navy); overflow-wrap:anywhere; }
+  .prose li { min-width:0; }
   .prose code { font:.86em var(--f-mono); background:var(--paper-2); border:1px solid var(--line);
                 padding:1px 6px; border-radius:6px; color:var(--ink); overflow-wrap:anywhere; }
   .callout { padding:24px 26px; margin:0 0 40px; border:1px solid var(--line); border-left:3px solid var(--gold);

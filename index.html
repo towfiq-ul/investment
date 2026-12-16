@@ -7,17 +7,23 @@
 <meta name="theme-color" content="#F7F6F2">
 <title>Investment – Track every investment and profit</title>
 <meta name="description" content="Investment is a free Android app to track your own investments and profit, and to split every return fairly between partners, to the last paisa.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Investment">
+<meta property="og:url" content="https://towfiq-ul.github.io/investment/">
 <meta property="og:title" content="Investment – Track every investment and profit">
 <meta property="og:description" content="Track your own investments and profit. Pool money with partners and every return is split fairly, to the last paisa.">
-<meta property="og:image" content="https://towfiq-ul.github.io/investment/assets/feature-graphic.jpg?v=2">
-<meta property="og:type" content="website">
+<meta property="og:image" content="https://towfiq-ul.github.io/investment/assets/og-image.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Investment app: track every investment and profit, split every return fairly between partners.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://towfiq-ul.github.io/investment/assets/og-image.jpg?v=1">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/demo.css?v=6">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/demo.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <style>
   /* Hero */
   .hero { padding:64px 0 96px; position:relative; }
@@ -241,6 +247,12 @@
   .deck-ticks button::before { content:""; width:3px; height:16px; border-radius:2px; background:var(--line-2); transition:height .25s var(--ease), background-color .25s; }
   .deck-ticks button[aria-current="true"]::before { height:28px; background:var(--gold-2); }
   .deck-hint { color:var(--muted); font-size:.86rem; margin-top:18px; }
+  /* Phones: narrower cards and a tighter fan so the side cards stay on screen; the band clips anything left over. */
+  #screens { overflow-x:clip; }
+  @media (max-width:600px) {
+    .deck { --cw:min(250px,46vw); }
+    .deck .card-s { transform:rotate(calc(var(--o) * 5deg)) translateX(calc(var(--o) * 12px)) scale(calc(1 - var(--a) * .05)); }
+  }
   @media (max-width:900px) { .js .deckwrap { grid-template-columns:1fr; gap:24px; } .deck-info { max-width:none; text-align:center; } .deck-count, .deck-ctrl { justify-content:center; } }
   @media (prefers-reduced-motion:reduce) { .deck .card-s { transition:none; } }
 

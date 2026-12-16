@@ -1,7 +1,7 @@
 /* Interactive demo of the Investment app (assets/demo.js). Colours follow the app's
    ui/theme/Theme.kt palette; .d-app.dark is the app's dark palette. */
 .demo-grid { display:grid; grid-template-columns:1fr 380px; gap:40px; align-items:center; }
-@media (max-width:860px) { .demo-grid { grid-template-columns:1fr; } }
+@media (max-width:860px) { .demo-grid { grid-template-columns:minmax(0,1fr); } }
 .try { list-style:none; padding:0; margin:0 0 24px; display:grid; gap:12px; }
 .try li { display:flex; gap:12px; align-items:flex-start; }
 .try li b { flex:none; width:28px; height:28px; border-radius:50%; background:var(--gold); color:#18365D; display:flex; align-items:center; justify-content:center; font-size:.9rem; }
