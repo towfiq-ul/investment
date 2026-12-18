@@ -9,7 +9,6 @@ served by GitHub Pages from the `master` branch root: https://towfiq-ul.github.i
 | Home, with a live demo of the app | `index.html` | https://towfiq-ul.github.io/investment/ |
 | How to use (step-by-step guide with app screenshots in `assets/guide/`) | `how-to-use/index.html` | https://towfiq-ul.github.io/investment/how-to-use/ |
 | What's new (features by build, newest first) | `whats-new/index.html` | https://towfiq-ul.github.io/investment/whats-new/ |
-| Become a beta user | `invite/beta-user/index.html` | https://towfiq-ul.github.io/investment/invite/beta-user/ |
 | Privacy policy | `privacy-policy/index.html` | https://towfiq-ul.github.io/investment/privacy-policy/ |
 | Delete your data (Play Data safety "Delete data URL") | `delete-data/index.html` | https://towfiq-ul.github.io/investment/delete-data/ |
 | Partner sharing: give the app access to a shared file in Drive | `share/index.html` | https://towfiq-ul.github.io/investment/share/ |
@@ -17,7 +16,7 @@ served by GitHub Pages from the `master` branch root: https://towfiq-ul.github.i
 
 | Not found (GitHub Pages serves it for unknown links; uses absolute `/investment/` paths) | `404.html` | – |
 
-Top menu on every page: Self · Partners · Split · (Try it, home page only) · How to use · What's new · Beta program · FAQ · Download.
+Top menu on every page: Self · Partners · Split · (Try it, home page only) · How to use · What's new · FAQ · Download.
 
 ## Design
 
