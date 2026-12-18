@@ -800,7 +800,7 @@
     var info = [['Version', VERSION.replace(/^v|\(.*$/g, '')], ['Build', (/build (\d+)/.exec(VERSION) || [0, '–'])[1]], ['Last updated', day(TODAY)],
       ['Your data', 'On this phone, backed up to your Google Drive'], ['Languages', 'English, বাংলা']];
     return '<div class="d-hero">' + logo(true) + '<b>Investment</b><span class="d-note" style="margin:0">' + verBuild() + '</span></div>' +
-      '<p class="d-about">Investment helps a group of partners keep track of the money they put into shared investments, like buses or a share account, and split every return fairly by each partner\'s capital.</p>' +
+      '<p class="d-about">Investment helps a group of partners keep track of the money they put into shared investments, like buses or a share account, and split every return fairly by each partner\'s capital. It works just as well for one person tracking their own investments. In business, one missed payment or wrong split can cost you money and trust. Investment keeps all your money, returns and shares in order, so your day runs on clear numbers, not guesswork.</p>' +
       '<div class="d-label">What it does</div><div class="d-card"><ul class="d-what">' + what.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>' +
       '<div class="d-label">App info</div><div class="d-card flush">' + info.map(function (r) { return '<div class="d-info"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div>' +
       '<div class="d-card flush">' + arow('Contact us', 'Questions, ideas or a problem · towfiq106@gmail.com', 'contact') + arow('Share app', 'Send the Google Play link to a partner', 'share') +
