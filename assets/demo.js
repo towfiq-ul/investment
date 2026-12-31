@@ -6,7 +6,7 @@
   var root = document.getElementById('demo-app');
   if (!root) return;
 
-  var VERSION = 'v1.0.0(build 23)';
+  var VERSION = 'v1.0.0(build 25)';
   var PLAY = 'https://play.google.com/store/apps/details?id=com.advancedinventorybd.investment';
   var COLORS = ['#2A78D6', '#EB6834', '#1BAF7A', '#EDA100', '#E87BA4'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -251,7 +251,7 @@
   function resetUi() {
     stack = ['main']; tab = 'home'; sheetOpen = false; actMode = 'all'; invFilt = 'open'; kind = 'h'; bar = null; showAll = false; dialog = null; accTab = 'hold'; detKind = 'y'; schedEdit = null;
     filt = { q: '', inv: 0, who: 0, status: '', range: '', from: '', to: '' };
-    prefs = { autoBackup: true, reminders: true, summary: true, widget: false, lock: false, rated: false };
+    prefs = { autoBackup: true, reminders: true, summary: true, widget: false, lock: false };
     form = { inv: 2, from: NOW - 1, to: NOW - 1, amt: '6,500', cap: false, date: TODAY, dmode: 'today', custom: false, notes: '' };
     cform = { who: 3, inv: 2, amt: '50,000', date: TODAY, dmode: 'today', newWho: '', newInv: 'Shop-DEMO-0001', type: 'biz' };
     resetTrade(3);
@@ -769,7 +769,7 @@
   function tradeScreen(inv) { if (tform.acc !== inv) resetTrade(inv); return '<div class="d-card"><h4>' + esc(nameOf(S.investments, inv)) + '</h4>' + tradeFields() + '</div>'; }
 
   // ---------- Settings and About ----------
-  // "v1.0.0(build 23)" -> "Version 1.0.0 · build 23", as the app shows it
+  // "v1.0.0(build 25)" -> "Version 1.0.0 · build 25", as the app shows it
   function verBuild() { var m = /v?([\d.]+)\(build (\d+)\)/.exec(VERSION); return m ? 'Version ' + m[1] + ' · build ' + m[2] : 'Version ' + VERSION; }
   function settings() {
     return '<div class="d-card"><div class="d-prow" style="align-items:center"><div style="display:flex;gap:10px;align-items:center"><span class="d-av" style="background:var(--navy);color:#fff;width:40px;height:40px;font-size:16px">A</span>' +
@@ -788,11 +788,10 @@
       '<b>Language</b><div class="d-seg"><button type="button" data-act="lang" aria-pressed="false">System</button><button type="button" aria-pressed="true">English</button><button type="button" data-act="lang" aria-pressed="false">বাংলা</button></div></div>' +
       '<div class="d-label">Security</div><div class="d-card flush">' + switchRow('Fingerprint lock', 'Ask for fingerprint or phone PIN when opening the app, and after 1 minute away', 'lock') +
       switchRow('Show amounts when locked', 'With the fingerprint lock on, the home-screen widget hides amounts unless this is on', 'widget') + '</div>' +
-      '<div class="d-label">About</div><div class="d-card flush">' + arow('Privacy policy', 'What the app stores and where your data goes', 'privacy') +
-      arow('Delete your data', 'How to remove your data from the phone, Google Drive and partners', 'deletedata') +
-      arow('Share app', 'Send the Google Play link to a partner', 'share') + arow('About Investment', verBuild(), 'about') + '</div>';
+      '<div class="d-label">About</div><div class="d-card flush">' + arow('Share app', 'Send the Google Play link to a partner', 'share') +
+      arow('Rate this app', 'Share your experience on Google Play', 'rate') + arow('About Investment', verBuild(), 'about') + '</div>';
   }
-  // About (AboutScreen.kt, build 23: no Developer section; Delete your data link)
+  // About (AboutScreen.kt, build 25: Contact us, Privacy policy, Delete your data)
   function about() {
     var what = ['Records money in and returns, and splits each return by capital', 'Reminds you when a return is due',
       'Tracks share (BO) accounts: holdings, dividends and sale profit', 'Shares a read-only view with partners through Google Drive',
@@ -803,8 +802,7 @@
       '<p class="d-about">Investment helps a group of partners keep track of the money they put into shared investments, like buses or a share account, and split every return fairly by each partner\'s capital. It works just as well for one person tracking their own investments. In business, one missed payment or wrong split can cost you money and trust. Investment keeps all your money, returns and shares in order, so your day runs on clear numbers, not guesswork.</p>' +
       '<div class="d-label">What it does</div><div class="d-card"><ul class="d-what">' + what.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>' +
       '<div class="d-label">App info</div><div class="d-card flush">' + info.map(function (r) { return '<div class="d-info"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div>' +
-      '<div class="d-card flush">' + arow('Contact us', 'Questions, ideas or a problem', 'contact') + arow('Share app', 'Send the Google Play link to a partner', 'share') +
-      (prefs.rated ? '' : arow('Rate this app', 'Share your experience on Google Play', 'rate')) +
+      '<div class="d-card flush">' + arow('Contact us', 'Questions, ideas or a problem', 'contact') +
       arow('Privacy policy', 'What the app stores and where your data goes', 'privacy') +
       arow('Delete your data', 'How to remove your data from the phone, Google Drive and partners', 'deletedata') + '</div>' +
       '<div class="d-copy">© 2026 M-Tech</div>';
@@ -991,7 +989,7 @@
     else if (act === 'restore') toast('In the app this restores your latest Drive backup.');
     else if (act === 'statement') toast('In the app this makes a PDF statement to share on WhatsApp or email.');
     else if (act === 'lang') toast('The app also speaks বাংলা. This demo is in English only.');
-    else if (act === 'contact') { window.location.href = 'contact/'; }
+    else if (act === 'contact') window.open('contact/', '_blank', 'noopener');
     else if (act === 'share') {
       var text = 'Track shared investments and split returns with Investment: ' + PLAY;
       if (navigator.share) navigator.share({ text: text }).catch(function () {});
@@ -1001,7 +999,7 @@
     else if (act === 'privacy') window.open('privacy-policy/', '_blank', 'noopener');
     else if (act === 'deletedata') window.open('delete-data/', '_blank', 'noopener');
     else if (act === 'sharing') toast('In the app you pick investments and a partner\'s Gmail; they get a read-only copy.');
-    else if (act === 'rate') { prefs.rated = true; window.open(PLAY, '_blank', 'noopener'); render(); }
+    else if (act === 'rate') window.open(PLAY, '_blank', 'noopener');
     else if (act === 'add-activity') { resetTrade(+ds.inv); go('trade:' + ds.inv); }
     else if (act === 'ret-for') { form.inv = +ds.inv; form.cap = false; go('add-ret'); }
     else if (act === 'edit-sched') { var x = find(S.investments, +route().slice(4)); schedEdit = { every: x.every || 1, payDay: x.payDay || 10, expected: x.expected ? String(x.expected / 100) : '' }; render(); }
