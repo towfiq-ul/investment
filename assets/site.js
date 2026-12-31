@@ -21,7 +21,7 @@
 
   // Menu links to sections on this page, and the "On this page" list, follow the scroll position
   function spyOn(links) {
-    var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
     if (!targets.some(Boolean)) return;
     function spy() {
       var y = window.scrollY + 140, cur = -1;
