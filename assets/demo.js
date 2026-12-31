@@ -803,7 +803,7 @@
       '<p class="d-about">Investment helps a group of partners keep track of the money they put into shared investments, like buses or a share account, and split every return fairly by each partner\'s capital. It works just as well for one person tracking their own investments. In business, one missed payment or wrong split can cost you money and trust. Investment keeps all your money, returns and shares in order, so your day runs on clear numbers, not guesswork.</p>' +
       '<div class="d-label">What it does</div><div class="d-card"><ul class="d-what">' + what.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>' +
       '<div class="d-label">App info</div><div class="d-card flush">' + info.map(function (r) { return '<div class="d-info"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div>' +
-      '<div class="d-card flush">' + arow('Contact us', 'Questions, ideas or a problem · towfiq.106.office@gmail.com', 'contact') + arow('Share app', 'Send the Google Play link to a partner', 'share') +
+      '<div class="d-card flush">' + arow('Contact us', 'Questions, ideas or a problem', 'contact') + arow('Share app', 'Send the Google Play link to a partner', 'share') +
       (prefs.rated ? '' : arow('Rate this app', 'Share your experience on Google Play', 'rate')) +
       arow('Privacy policy', 'What the app stores and where your data goes', 'privacy') +
       arow('Delete your data', 'How to remove your data from the phone, Google Drive and partners', 'deletedata') + '</div>' +
@@ -991,7 +991,7 @@
     else if (act === 'restore') toast('In the app this restores your latest Drive backup.');
     else if (act === 'statement') toast('In the app this makes a PDF statement to share on WhatsApp or email.');
     else if (act === 'lang') toast('The app also speaks বাংলা. This demo is in English only.');
-    else if (act === 'contact') { window.location.href = 'mailto:towfiq.106.office@gmail.com?subject=' + encodeURIComponent('Investment ' + VERSION.replace(/^v|\(.*$/g, '') + ' (build ' + ((/build (\d+)/.exec(VERSION) || [0, ''])[1]) + ')'); }
+    else if (act === 'contact') { window.location.href = 'contact/'; }
     else if (act === 'share') {
       var text = 'Track shared investments and split returns with Investment: ' + PLAY;
       if (navigator.share) navigator.share({ text: text }).catch(function () {});
